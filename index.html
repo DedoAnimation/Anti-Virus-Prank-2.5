@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Anti-Virus Prank 2.5</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج مكافحة الفيروسات - مقلب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #3f4e5a;
+            color: #ccc;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* شاشة الترحيب */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #5b6a7a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+            color: #eee;
+        }
+        .splash-screen h1 {
+            color: #fff;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .splash-screen p {
+            font-size: 1.2em;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        .spinner {
+            border: 5px solid #778899;
+            border-top: 5px solid #4a90e2;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .splash-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* حاوية البرنامج الرئيسية */
+        .avast-container {
+            width: 700px;
+            height: 380px; /* زيادة الارتفاع بشكل أكبر */
+            background: linear-gradient(to bottom, #5d6d7e 0%, #4a5d6f 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.2);
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .top-bar-title {
+            position: absolute;
+            left: 10px;
+            font-size: 0.9em;
+            color: #a0b0c0;
+            font-weight: bold;
+        }
+        .window-controls button {
+            background-color: #778899;
+            border: 1px solid #5a6a7a;
+            color: #eee;
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
+            margin-left: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 1px 3px rgba(0,0,0,0.3);
+            transition: background-color 0.2s;
+        }
+        .window-controls button:hover {
+            background-color: #8899aa;
+        }
+        .window-controls button.close {
+            background-color: #e74c3c;
+            border-color: #c0392b;
+        }
+        .window-controls button.close:hover {
+            background-color: #c0392b;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            display: flex;
+            flex-grow: 1;
+        }
+
+        /* اللوحة اليسرى */
+        .left-panel {
+            width: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+        }
+        .play-button-old {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(to bottom, #c0c0c0 0%, #909090 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.4), 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid #666;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .play-button-old:hover {
+            transform: scale(1.03);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .play-button-old:active {
+            transform: scale(0.98);
+            box-shadow: inset 0 5px 8px rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .play-button-old i {
+            font-size: 2.8em;
+            color: #555;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+        }
+        .avast-logo {
+            margin-top: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ccc;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .avast-version {
+            font-size: 0.9em;
+            color: #a0b0c0;
+            margin-top: 5px;
+        }
+
+        /* لوحة المعلومات المركزية */
+        .info-panel {
+            flex-grow: 1;
+            background-color: #3b4c5b;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 0 10px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.4), 0 2px 5px rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            line-height: 1.8;
+            font-size: 0.95em;
+            color: #eee;
+            position: relative;
+        }
+        .info-panel p {
+            margin: 0;
+            padding-right: 10px;
+        }
+        .info-panel span:first-child {
+            font-weight: bold;
+            color: #c0c0c0;
+            margin-left: 15px;
+        }
+        .info-panel a {
+            color: #79b0ed;
+            text-decoration: none;
+            margin-top: 10px;
+            display: block;
+        }
+        .info-panel a:hover {
+            text-decoration: underline;
+        }
+        .welcome-text {
+            font-size: 1.5em;
+            text-align: center;
+            color: #fff;
+            margin-top: 40px; /* زيادة الهامش العلوي */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* اللوحة اليمنى */
+        .right-panel {
+            width: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .side-button {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(to bottom, #778899 0%, #5a6a7a 100%);
+            border: 1px solid #4a5a6a;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 2px 5px rgba(0,0,0,0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .side-button:hover {
+            background-color: #6a7a8a;
+            transform: translateY(-1px);
+        }
+        .side-button:active {
+            transform: translateY(0);
+            box-shadow: inset 0 2px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .side-button i {
+            color: #eee;
+            font-size: 1.3em;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+        /* لون البرق الأخضر */
+        .side-button.lightning-active i {
+            color: #4CAF50 !important; /* أخضر ساطع */
+            text-shadow: 0 0 8px rgba(76, 175, 80, 0.8), 0 0 15px rgba(76, 175, 80, 0.5);
+        }
+
+
+        /* الأقسام المختلفة */
+        .section {
+            display: none;
+            text-align: center;
+        }
+        .section.active {
+            display: block;
+        }
+
+        /* شريط التقدم */
+        .progress-bar-old {
+            width: 90%;
+            height: 15px;
+            background-color: #3b4c5b;
+            border-radius: 5px;
+            margin: 20px auto 10px auto;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.6);
+            border: 1px solid #2a3b4c;
+            display: none;
+        }
+        .progress-old {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            border-radius: 5px;
+            transition: width 0.6s ease-out;
+            text-align: center;
+            color: white;
+            font-size: 0.8em;
+            line-height: 15px;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+        }
+
+        /* نتائج الفحص */
+        .scan-result-old {
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #eee;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            display: none;
+        }
+        .clean {
+            color: #4CAF50;
+        }
+        .infected {
+            color: #e74c3c;
+        }
+        .scan-result-old p {
+             padding: 0 15px;
+        }
+
+        /* زر الرجوع للرئيسية */
+        .back-to-main-btn {
+            background-color: #6a7a8a;
+            color: #fff;
+            border: 1px solid #5a6a7a;
+            padding: 8px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 20px;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 1px 3px rgba(0,0,0,0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .back-to-main-btn:hover {
+            background-color: #7a8a9a;
+            transform: translateY(-1px);
+        }
+        .back-to-main-btn:active {
+            transform: translateY(0);
+            box-shadow: inset 0 2px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* زر الإعدادات السري (في التصميم الجديد) */
+        .secret-settings-trigger {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 30px;
+            height: 30px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 150;
+            opacity: 0.0;
+        }
+        .secret-settings-trigger:hover {
+             opacity: 0.2;
+             background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* صفحة الإعدادات */
+        .settings-content {
+            background-color: #3b4c5b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.4);
+            color: #eee;
+        }
+        .settings-content h2 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .settings-box {
+            border: 1px solid #5d6d7e;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #4a5d6f;
+            margin-top: 15px;
+        }
+        .settings-box p {
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+        .secret-button-old {
+            width: 100%;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px dashed #6a7a8a;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .secret-button-old:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        .secret-label-old {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            color: #ccc;
+            pointer-events: none;
+            font-size: 0.9em;
+        }
+        .prank-mode-active {
+            color: #e74c3c !important;
+        }
+
+        /* خيارات الفيروس (في حال الاكتشاف) */
+        .virus-actions-old {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .action-button-old {
+            background: linear-gradient(to bottom, #778899 0%, #5a6a7a 100%);
+            border: 1px solid #4a5a6a;
+            border-radius: 5px;
+            width: 100px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            position: relative;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .action-button-old i {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        .action-button-old:hover {
+            background-color: #6a7a8a;
+            transform: translateY(-2px);
+        }
+        .action-button-old.suggested {
+            border: 2px solid #ffc107;
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.7), inset 0 1px 2px rgba(255,255,255,0.1);
+        }
+        .suggested-label-old {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ffc107;
+            color: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7em;
+            font-weight: bold;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            transform: rotate(5deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="splash-screen" id="splashScreen">
+        <h1>Anti-Virus</h1>
+        <p>مرحباً، فضلاً انتظر قليلاً...</p>
+        <div class="spinner"></div>
+    </div>
+
+    <div class="avast-container">
+        <div class="top-bar">
+            <span class="top-bar-title">برنامج مكافحة الفيروسات</span>
+            <div class="window-controls">
+                <button title="تصغير"><i class="fas fa-minus"></i></button>
+                <button title="تكبير/استعادة"><i class="far fa-square"></i></button>
+                <button class="close" title="إغلاق"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="play-button-old" id="main-play-button" onclick="startScan()">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="avast-logo">Anti-Virus</div>
+                <div class="avast-version">من تصميم Dedo</div>
+            </div>
+
+            <div id="main-section" class="section active info-panel">
+                <div class="welcome-text">مرحبا بك في برنامج مكافحة الفيروسات من تصميم Dedo</div>
+            </div>
+
+            <div id="scan-section" class="section info-panel" style="text-align: center;">
+                <p>جاري فحص الملفات...</p>
+                <div class="progress-bar-old">
+                    <div class="progress-old" id="progressBar">0%</div>
+                </div>
+                <div class="scan-result-old" id="scan-result"></div>
+                <div id="virus-action-options" class="virus-actions-old" style="display: none;">
+                    <div class="action-button-old" id="rename-move-action">
+                        <i class="fas fa-folder-open"></i>
+                        <span>إعادة تسمية / نقل</span>
+                    </div>
+                    <div class="action-button-old" id="quarantine-action">
+                        <i class="fas fa-archive"></i>
+                        <span>تمرير للصندوق (عزل)</span>
+                    </div>
+                    <div class="action-button-old" id="delete-action">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>حذف</span>
+                    </div>
+                </div>
+                <button class="back-to-main-btn" onclick="goBackToMain()">العودة للرئيسية</button>
+            </div>
+
+            <div id="settings-section" class="section info-panel settings-content">
+                <h2>الإعدادات</h2>
+                <div class="settings-box">
+                    <p>مرحباً بك في إعدادات البرنامج.</p>
+                    <p style="font-weight: bold; margin-bottom: 15px;">تفعيل وضع المقلب:</p>
+                    <button class="secret-button-old" onclick="togglePrankMode()">
+                        <span class="secret-label-old" id="prankModeStatus">وضع المقلب: غير مفعل</span>
+                    </button>
+                </div>
+                <button class="back-to-main-btn" onclick="goBackToMain()">العودة للرئيسية</button>
+            </div>
+
+            <div class="right-panel">
+                <div class="side-button" onclick="showSettings()"><i class="fas fa-hdd"></i></div>
+                <div class="side-button" onclick="goToYouTube()"><i class="fas fa-heart"></i></div>
+                <div class="side-button" onclick="showUpdateMessage()"><i class="fas fa-folder"></i></div>
+                <div class="side-button" id="lightning-button" onclick="toggleHyperSpeedMode()"><i class="fas fa-bolt"></i></div>
+                <div class="side-button" onclick="showUpdateMessage()"><i class="far fa-window-maximize"></i></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let prankMode = false;
+        let hyperSpeedMode = false; // متغير جديد لوضع السرعة الفائقة
+        const splashScreen = document.getElementById('splashScreen');
+        const mainSection = document.getElementById('main-section');
+        const scanSection = document.getElementById('scan-section');
+        const settingsSection = document.getElementById('settings-section');
+        const mainPlayButton = document.getElementById('main-play-button');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.querySelector('.progress-bar-old');
+        const resultDisplay = document.getElementById('scan-result');
+        const prankModeStatus = document.getElementById('prankModeStatus');
+        const virusActionOptions = document.getElementById('virus-action-options');
+        const actionButtons = document.querySelectorAll('.action-button-old');
+        const lightningButton = document.getElementById('lightning-button'); // زر البرق
+
+        // إخفاء شاشة الترحيب بعد 4 ثوانٍ
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                splashScreen.classList.add('fade-out');
+            }, 4000);
+        });
+
+        function startScan() {
+            mainSection.classList.remove('active');
+            scanSection.classList.add('active');
+            progressContainer.style.display = 'block';
+            resultDisplay.style.display = 'none';
+            virusActionOptions.style.display = 'none';
+
+            let progress = 0;
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+
+            // تحديد سرعة التقدم بناءً على وضع السرعة الفائقة
+            const scanSpeed = hyperSpeedMode ? 50 : 150; // أسرع بكثير في وضع السرعة الفائقة
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 10) + 1;
+                if (progress > 100) {
+                    progress = 100;
+                }
+                progressBar.style.width = progress + '%';
+                progressBar.textContent = progress + '%';
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        showResult();
+                    }, 800);
+                }
+            }, scanSpeed); // استخدام scanSpeed هنا
+        }
+
+        function showResult() {
+            progressContainer.style.display = 'none';
+            resultDisplay.style.display = 'block';
+            
+            if (prankMode) {
+                resultDisplay.innerHTML = '<p class="infected">تم العثور على فيروس! 😱<br>لا داعي للذعر، اتبع التعليمات أدناه لإزالة التهديد.</p>';
+                virusActionOptions.style.display = 'flex';
+                highlightRandomAction();
+            } else {
+                resultDisplay.innerHTML = '<p class="clean">لا توجد تهديدات. جهازك آمن تمامًا.</p>';
+                virusActionOptions.style.display = 'none';
+            }
+        }
+
+        function showSettings() {
+            mainSection.classList.remove('active');
+            scanSection.classList.remove('active');
+            settingsSection.classList.add('active');
+        }
+
+        function goBackToMain() {
+            settingsSection.classList.remove('active');
+            scanSection.classList.remove('active');
+            mainSection.classList.add('active');
+            resultDisplay.style.display = 'none';
+            progressContainer.style.display = 'none';
+            virusActionOptions.style.display = 'none';
+            actionButtons.forEach(button => {
+                button.classList.remove('suggested');
+                const suggestedLabel = button.querySelector('.suggested-label-old');
+                if (suggestedLabel) {
+                    suggestedLabel.remove();
+                }
+            });
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+        }
+
+        function togglePrankMode() {
+            prankMode = !prankMode;
+            if (prankMode) {
+                prankModeStatus.textContent = 'وضع المقلب: مفعل';
+                prankModeStatus.classList.add('prank-mode-active');
+            } else {
+                prankModeStatus.textContent = 'وضع المقلب: غير مفعل';
+                prankModeStatus.classList.remove('prank-mode-active');
+            }
+        }
+
+        // دالة جديدة لتفعيل/إلغاء وضع السرعة الفائقة
+        function toggleHyperSpeedMode() {
+            hyperSpeedMode = !hyperSpeedMode;
+            if (hyperSpeedMode) {
+                lightningButton.classList.add('lightning-active');
+                alert('تم تشغيل الوضع الفائق السرعة!');
+            } else {
+                lightningButton.classList.remove('lightning-active');
+                alert('تم إيقاف تشغيل الوضع الفائق السرعة.');
+            }
+        }
+
+        function highlightRandomAction() {
+            actionButtons.forEach(button => {
+                button.classList.remove('suggested');
+                const suggestedLabel = button.querySelector('.suggested-label-old');
+                if (suggestedLabel) {
+                    suggestedLabel.remove();
+                }
+            });
+
+            const randomIndex = Math.floor(Math.random() * actionButtons.length);
+            const chosenButton = actionButtons[randomIndex];
+            chosenButton.classList.add('suggested');
+
+            const suggestedLabel = document.createElement('span');
+            suggestedLabel.classList.add('suggested-label-old');
+            suggestedLabel.textContent = 'مقترح';
+            chosenButton.appendChild(suggestedLabel);
+        }
+
+        function goToYouTube() {
+            window.open('https://www.youtube.com/@Dedo-w5u', '_blank');
+        }
+
+        function showUpdateMessage() {
+            alert("ما زالا في التحديث");
+        }
+
+        // هذه الدالة لم تعد تُستخدم بعد الآن أو يمكن إعادة استخدامها لوظائف أخرى
+        // function runRandomMeasures() {
+        //     mainSection.classList.remove('active');
+        //     scanSection.classList.add('active');
+        //     progressContainer.style.display = 'block';
+        //     resultDisplay.style.display = 'none';
+        //     virusActionOptions.style.display = 'none';
+            
+        //     let progress = 0;
+        //     progressBar.style.width = '0%';
+        //     progressBar.textContent = '0%';
+
+        //     const interval = setInterval(() => {
+        //         progress += Math.floor(Math.random() * 10) + 1;
+        //         if (progress > 100) {
+        //             progress = 100;
+        //         }
+        //         progressBar.style.width = progress + '%';
+        //         progressBar.textContent = progress + '%';
+
+        //         if (progress >= 100) {
+        //             clearInterval(interval);
+        //             setTimeout(() => {
+        //                 resultDisplay.style.display = 'block';
+        //                 resultDisplay.innerHTML = '<p class="clean">تم الانتهاء من القياسات العشوائية. جميع الأنظمة تعمل بشكل سليم!</p>';
+        //                 progressContainer.style.display = 'none';
+        //             }, 500);
+        //         }
+        //     }, 100);
+        // }
+
+        actionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                alert('تم تنفيذ الإجراء: ' + button.textContent.trim().split('\n')[0]);
+                goBackToMain();
+            });
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
